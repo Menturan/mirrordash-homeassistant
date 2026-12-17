@@ -298,3 +298,15 @@ def test_preview_answers_by_the_entitys_type():
     assert shown("binary_sensor.hall_occupancy") == ("Clear", "eye-off")
     assert shown("light.desk") == ("On", "lightbulb")
     assert shown("sensor.ute") == ("Unknown", "info")
+
+
+@pytest.mark.parametrize("typed,base", [("192.168.1.85:8123/", "http://192.168.1.85:8123"),
+                                        ("https://x.local:8123", "https://x.local:8123")])
+@pytest.mark.asyncio
+async def test_address_without_scheme_gets_http(typed, base):
+    module = HomeassistantModule({"url": typed, "token": "fake_token",
+                                  "entities": [{"entity_id": "sensor.living_room_temp"}]})
+    module.render_template = MagicMock(return_value="")
+    module.fetch_json = fake_ha([TEMP])
+    await module.render()
+    assert module.fetch_json.calls and all(c.startswith(base + "/api/") for c in module.fetch_json.calls)

@@ -106,6 +106,12 @@ def is_shown(entity_config: dict) -> bool:
     return entity_config.get("show", True) is not False
 
 
+def base_url(config: dict) -> str:
+    """The address the owner typed, without a trailing "/"; one typed without http:// gets it."""
+    url = (config.get("url") or "").strip().rstrip("/")
+    return f"http://{url}" if url and "://" not in url else url
+
+
 class HomeassistantModule:
     def __init__(self, config):
         self.config = config
@@ -234,7 +240,7 @@ class HomeassistantModule:
     async def render(self) -> str:
         """The entities' states, grouped; the mirror shows it every interval."""
         # The schema's default is only a hint: the sandbox lets the module reach the address the owner typed
-        url = (self.config.get("url") or "").strip()
+        url = base_url(self.config)
         token = self.config.get("token")
         # An empty row the form saved is skipped; an id copied with a space still matches
         entity_configs = [{**c, "entity_id": c["entity_id"].strip()} for c in self.config.get("entities") or []
@@ -361,7 +367,7 @@ class HomeassistantModule:
             raise ValueError("Enter the entity ID first")
         if is_todo(entity_id):  # a todo list has its own options, no readings to ask Home Assistant for
             return todo_fields()
-        url = (self.config.get("url") or "").strip().rstrip("/")
+        url = base_url(self.config)
         token = self.config.get("token")
         if not token:
             raise ValueError("Enter the access token first")
