@@ -112,7 +112,7 @@ wheels = [
 
 [[package]]
 name = "mirrordash-homeassistant"
-version = "1.9.0"
+version = "1.9.1"
 source = { editable = "." }
 
 [package.dev-dependencies]
