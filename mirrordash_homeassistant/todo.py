@@ -27,7 +27,8 @@ def todo_fields() -> dict:
         "columns": {"type": "string", "title": "Columns", "default": DEFAULTS["columns"],
                     "enum": COLUMN_CHOICES, "enum_titles": ["Auto", "1", "2", "3", "4"]},
         "days_ahead": {"type": "integer", "title": "Show items due within", "unit": "days", "minimum": 0,
-                       "description": "Items with a due date appear this many days before it. Empty: always."},
+                       "description": "Empty: always.",
+                       "help": "Items with a due date appear this many days before it."},
     }
 
 

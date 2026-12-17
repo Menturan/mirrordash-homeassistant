@@ -16,7 +16,8 @@
     "token": {
       "type": "string",
       "title": "Access token",
-      "description": "Long-lived access token created in your Home Assistant profile settings.",
+      "description": "Long-lived access token from Home Assistant.",
+      "help": "Create the long-lived access token in your Home Assistant profile settings.",
       "format": "password",
       "default": "",
       "shared": true
@@ -29,7 +30,8 @@
         "compact"
       ],
       "title": "Look",
-      "description": "Choose between 'detailed' (large display of sensor with sub-values) or 'compact' (vertical dense list of entities with inline metadata).",
+      "description": "How each entity is shown.",
+      "help": "Detailed: a large display of each sensor, with its sub-values.\n\nCompact: a vertical, dense list of entities with their details inline.",
       "enum_titles": [
         "Detailed",
         "Compact"
@@ -38,7 +40,7 @@
     "entities": {
       "type": "array",
       "title": "Tracked entities",
-      "description": "List of Home Assistant entity IDs to display: sensors, lights, todo lists and more.",
+      "description": "Sensors, lights, todo lists and other entities to show.",
       "default": [],
       "items": {
         "type": "object",
@@ -46,43 +48,47 @@
           "entity_id": {
             "type": "string",
             "title": "Entity ID",
-            "description": "The full entity ID from Home Assistant (e.g. sensor.living_room_temp, light.kitchen, todo.shopping_list)."
+            "description": "The entity's ID in Home Assistant.",
+            "help": "The full entity ID from Home Assistant, for example sensor.living_room_temp, light.kitchen or todo.shopping_list."
           },
           "custom_name": {
             "type": "string",
             "title": "Custom name",
-            "description": "Override the friendly name from Home Assistant."
+            "description": "Empty: the name from Home Assistant."
           },
           "custom_icon": {
             "type": "string",
             "format": "icon",
             "title": "Custom icon",
-            "description": "Start typing to pick an icon (e.g. thermometer, lightbulb, house). Empty: one that fits the entity."
+            "description": "Empty: an icon that fits the entity.",
+            "help": "Start typing to pick an icon, for example thermometer, lightbulb or house."
           },
           "group": {
             "type": "string",
             "title": "Group name",
-            "description": "Name to group this entity under (e.g., 'Climate', 'Security'). Empty: no group."
+            "description": "Empty: no group.",
+            "help": "The name to group this entity under, for example Climate or Security."
           },
           "show": {
             "type": "boolean",
             "default": true,
             "title": "Show on the mirror",
-            "description": "Show this entity in the card. Untick to keep it only for sharing with other modules."
+            "description": "Untick to only share it with other modules."
           },
           "share": {
             "type": "boolean",
             "default": false,
             "title": "Share with other modules",
-            "description": "Send this entity's value to other modules, e.g. Weather's outdoor temperature.",
+            "description": "Send its value to other modules.",
             "copy_value": "mirrordash_homeassistant.{entity_id}",
-            "help": "Every update sends the public event mirrordash_homeassistant.<entity id> (e.g. mirrordash_homeassistant.sensor.outdoor_temperature). A sensor with a number sends {\"value\": 3.4, \"unit\": \"°C\", \"name\": ..., \"kind\": ...}, anything else {\"state\": \"on\", \"name\": ..., \"kind\": ...}. Any module can listen."
+            "help": "For example, Weather uses it as its outdoor temperature.\n\nEvery update sends the public event mirrordash_homeassistant.<entity id> (e.g. mirrordash_homeassistant.sensor.outdoor_temperature). A sensor with a number sends {\"value\": 3.4, \"unit\": \"°C\", \"name\": ..., \"kind\": ...}, anything else {\"state\": \"on\", \"name\": ..., \"kind\": ...}. Any module can listen."
           },
           "extras": {
             "type": "object",
             "format": "fields",
             "title": "Extra readings",
-            "description": "The entity's other readings, ticked to be shown under its value. A todo list has its own options here: show completed items, max items, columns and how many days ahead to show."
+            "description": "Other readings to show under its value.",
+            "help": "Tick the entity's other readings to show them under its value.\n\nA todo list has its own options here: show completed items, max items, columns and how many days ahead to show."
           },
           "layout": {
             "type": "string",
@@ -98,7 +104,8 @@
               "Compact"
             ],
             "title": "Look (this entity)",
-            "description": "'As the module', 'detailed' (large single value) or 'compact' (dense list row)."
+            "description": "How this entity is shown.",
+            "help": "As the module: follows the module's look.\n\nDetailed: a large single value.\n\nCompact: a dense list row."
           }
         },
         "required": [
